@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Barathon · E.D.A</title>
+    <meta name="author" content="Jarle Hjellvik Wallevik">
+    <meta name="description" content="E.D.A Barathon. Mer info kommer snart.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.edamusic.no/barathon/">
+    <meta property="og:title" content="E.D.A Barathon">
+    <meta property="og:description" content="E.D.A Barathon. Mer info kommer snart.">
+    <meta property="og:image" content="https://www.edamusic.no/Eda-Two-Fingers.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <link href="../logos/eda_icon.png" rel="icon" type="image/x-icon">
+<style>
+/* Same tokens and one-column layout as edamusic.no and /latquiz. */
+:root {
+  --bg: #0F2027;          /* edamusic.no background */
+  --fg: #F0FFFF;          /* azure, the site's text colour */
+  --muted: #9FB8BD;
+  --yellow: #ECE100;      /* the site's divide line */
+  --purple: rgba(87, 0, 155, 0.6); /* the site's link bar */
+  --aqua: #00FFFF;
+  --hot: #FF3B3B;         /* the site's link hover */
+  --mono: "Lucida Console", "Courier New", Courier, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  min-height: 100%;
+  box-sizing: border-box;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-block: 2.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.logo { color: var(--fg); text-decoration: none; font-weight: bold; font-size: 1.6rem; letter-spacing: 0.08em; }
+.logo:hover { color: var(--hot); }
+.back { font-size: 0.8rem; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--hot); }
+.rule { border: 0; border-bottom: 2px solid var(--yellow); border-radius: 5rem; margin: 0; }
+.tag {
+  align-self: flex-start;
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--bg); background: var(--yellow); padding: 0.15rem 0.45rem; border-radius: 3px;
+}
+h1, h2 { margin: 0; text-wrap: balance; font-weight: bold; }
+h1 { font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.05; color: var(--yellow); }
+h2 { font-size: clamp(1.2rem, 4.5vw, 1.5rem); line-height: 1.25; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 60ch; }
+section { display: flex; flex-direction: column; gap: 0.75rem; }
+.panel {
+  background: var(--purple);
+  border-radius: 6px;
+  padding: 1.4rem 1.25rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0; }
+.facts dt { color: var(--yellow); font-weight: bold; }
+.facts dd { margin: 0; }
+.route { margin: 0; padding-left: 1.6rem; display: grid; gap: 0.4rem; }
+.route li::marker { color: var(--yellow); font-weight: bold; }
+a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--aqua); text-underline-offset: 3px; }
+a:hover { color: var(--hot); }
+a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+.foot { font-size: 0.75rem; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="../">E.D.A</a>
+    <a class="back" href="../">← edamusic.no</a>
+  </div>
+  <hr class="rule">
+
+  <span class="tag">Kommer snart</span>
+  <h1>Barathon</h1>
+  <p class="lead">Mer info kommer snart.</p>
+
+  <!-- CONTENT: fill in when ready -->
+  <div class="panel">
+    <dl class="facts">
+      <dt>Når</dt><dd>Kommer</dd>
+      <dt>Hvor</dt><dd>Kommer</dd>
+    </dl>
+  </div>
+
+  <!-- Route template, uncomment and fill in:
+  <section>
+    <h2>Ruta</h2>
+    <ol class="route">
+      <li>Bar 1</li>
+      <li>Bar 2</li>
+    </ol>
+  </section>
+  -->
+
+  <hr class="rule">
+  <p class="foot">Spørsmål? <a href="mailto:kontakt@edamusic.no">kontakt@edamusic.no</a></p>
+</div>
+
+</body>
+</html>
