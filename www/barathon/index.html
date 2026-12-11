@@ -5,16 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Barathon · E.D.A</title>
     <meta name="author" content="Jarle Hjellvik Wallevik">
-    <meta name="description" content="E.D.A Barathon. Mer info kommer snart.">
-    <meta property="og:type" content="website">
+    <meta name="description" content="Barathon, ny singel fra E.D.A. Se videoen og hør låten på Spotify, Apple Music, YouTube Music, Tidal og Deezer.">
+    <meta name="theme-color" content="#0F2027">
+    <meta property="og:type" content="music.song">
     <meta property="og:url" content="https://www.edamusic.no/barathon/">
-    <meta property="og:title" content="E.D.A Barathon">
-    <meta property="og:description" content="E.D.A Barathon. Mer info kommer snart.">
-    <meta property="og:image" content="https://www.edamusic.no/Eda-Two-Fingers.jpg">
+    <meta property="og:title" content="Barathon · E.D.A">
+    <meta property="og:description" content="Ny singel fra E.D.A. Se videoen og hør låten der du strømmer musikk.">
+    <meta property="og:image" content="https://i.ytimg.com/vi/D5xMYjX-XJY/maxresdefault.jpg">
     <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:image" content="https://i.ytimg.com/vi/D5xMYjX-XJY/maxresdefault.jpg">
     <link href="../logos/eda_icon.png" rel="icon" type="image/x-icon">
 <style>
-/* Same tokens and one-column layout as edamusic.no and /latquiz. */
+/* Same tokens and one-column layout as edamusic.no and /latquiz. Built phone-first. */
 :root {
   --bg: #0F2027;          /* edamusic.no background */
   --fg: #F0FFFF;          /* azure, the site's text colour */
@@ -26,6 +28,7 @@
   --mono: "Lucida Console", "Courier New", Courier, monospace;
   color-scheme: dark;
 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { height: 100%; }
 body {
   margin: 0;
@@ -34,51 +37,80 @@ body {
   font-family: var(--mono);
   font-size: 16px;
   line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
 }
 .wrap {
   min-height: 100%;
   box-sizing: border-box;
   max-width: 34rem;
   margin: 0 auto;
-  padding-block: 2.5rem 3rem;
+  padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .logo { color: var(--fg); text-decoration: none; font-weight: bold; font-size: 1.6rem; letter-spacing: 0.08em; }
 .logo:hover { color: var(--hot); }
-.back { font-size: 0.8rem; color: var(--muted); text-decoration: none; }
+.back { font-size: 0.8rem; color: var(--muted); text-decoration: none; padding: 0.5rem 0; }
 .back:hover { color: var(--hot); }
 .rule { border: 0; border-bottom: 2px solid var(--yellow); border-radius: 5rem; margin: 0; }
+.head { display: flex; flex-direction: column; gap: 0.5rem; }
 .tag {
   align-self: flex-start;
   font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--bg); background: var(--yellow); padding: 0.15rem 0.45rem; border-radius: 3px;
 }
 h1, h2 { margin: 0; text-wrap: balance; font-weight: bold; }
-h1 { font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.05; color: var(--yellow); }
-h2 { font-size: clamp(1.2rem, 4.5vw, 1.5rem); line-height: 1.25; }
+h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1.05; color: var(--yellow); }
+h2 { font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 p { margin: 0; }
-.lead { color: var(--muted); max-width: 60ch; }
-section { display: flex; flex-direction: column; gap: 0.75rem; }
-.panel {
-  background: var(--purple);
+.lead { color: var(--muted); }
+
+/* Video: full column width, keeps the clip's 4:3 shape at any screen size. */
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 0;
   border-radius: 6px;
-  padding: 1.4rem 1.25rem;
-  display: flex; flex-direction: column; gap: 0.75rem;
+  background: #000;
 }
-.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0; }
-.facts dt { color: var(--yellow); font-weight: bold; }
-.facts dd { margin: 0; }
-.route { margin: 0; padding-left: 1.6rem; display: grid; gap: 0.4rem; }
-.route li::marker { color: var(--yellow); font-weight: bold; }
+.video-link { font-size: 0.8rem; color: var(--muted); text-align: right; }
+
+/* Streaming links: big tap targets, stacked on phones, two-up from ~420px. */
+.listen { display: flex; flex-direction: column; gap: 0.75rem; }
+.services { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  box-sizing: border-box; width: 100%; min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--mono); font-size: 1rem; font-weight: bold;
+  color: var(--fg); text-decoration: none;
+  background: var(--purple);
+  border: 2px solid transparent; border-radius: 6px;
+  transition: border-color 120ms, color 120ms, background 120ms, transform 120ms;
+}
+.btn::after { content: "↗"; font-weight: normal; color: var(--muted); }
+.btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--yellow); color: var(--bg); }
+.btn.primary::after { color: var(--bg); }
+.btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+@media (min-width: 420px) {
+  .services { grid-template-columns: 1fr 1fr; }
+  .services li:first-child { grid-column: 1 / -1; }
+}
+
 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--aqua); text-underline-offset: 3px; }
 a:hover { color: var(--hot); }
 a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
 .foot { font-size: 0.75rem; color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -90,27 +122,30 @@ a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
   </div>
   <hr class="rule">
 
-  <span class="tag">Kommer snart</span>
-  <h1>Barathon</h1>
-  <p class="lead">Mer info kommer snart.</p>
-
-  <!-- CONTENT: fill in when ready -->
-  <div class="panel">
-    <dl class="facts">
-      <dt>Når</dt><dd>Kommer</dd>
-      <dt>Hvor</dt><dd>Kommer</dd>
-    </dl>
+  <div class="head">
+    <span class="tag">Ute nå</span>
+    <h1>Barathon</h1>
+    <p class="lead">Ny singel fra E.D.A · 11.12.2026</p>
   </div>
 
-  <!-- Route template, uncomment and fill in:
-  <section>
-    <h2>Ruta</h2>
-    <ol class="route">
-      <li>Bar 1</li>
-      <li>Bar 2</li>
-    </ol>
+  <iframe class="video"
+          src="https://www.youtube-nocookie.com/embed/D5xMYjX-XJY?rel=0"
+          title="E.D.A – Barathon (YouTube)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+  <p class="video-link"><a href="https://www.youtube.com/watch?v=D5xMYjX-XJY" target="_blank" rel="noopener">Se på YouTube</a></p>
+
+  <section class="listen" aria-labelledby="listen-title">
+    <h2 id="listen-title">Hør på</h2>
+    <ul class="services">
+      <li><a class="btn primary" href="https://open.spotify.com/track/1w4qhpDrajIwflqgbs2UnF" target="_blank" rel="noopener">Spotify</a></li>
+      <li><a class="btn" href="https://music.apple.com/no/album/barathon/6839030828?i=6839030829" target="_blank" rel="noopener">Apple Music</a></li>
+      <li><a class="btn" href="https://music.youtube.com/watch?v=Ai9iws2W-bU" target="_blank" rel="noopener">YouTube Music</a></li>
+      <li><a class="btn" href="https://tidal.com/browse/track/582108555" target="_blank" rel="noopener">Tidal</a></li>
+      <li><a class="btn" href="https://www.deezer.com/track/4438082191" target="_blank" rel="noopener">Deezer</a></li>
+    </ul>
   </section>
-  -->
 
   <hr class="rule">
   <p class="foot">Spørsmål? <a href="mailto:kontakt@edamusic.no">kontakt@edamusic.no</a></p>
