@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Barathon · E.D.A</title>
     <meta name="author" content="Jarle Hjellvik Wallevik">
-    <meta name="description" content="Barathon, ny singel fra E.D.A. Se videoen og hør låten på Spotify, Apple Music, YouTube Music, Tidal og Deezer.">
+    <meta name="description" content="Barathon, ny singel fra E.D.A. Se videoen, les teksten og hør låten på Spotify, Apple Music, YouTube Music, Tidal, Deezer og Bandcamp.">
     <meta name="theme-color" content="#0F2027">
     <meta property="og:type" content="music.song">
     <meta property="og:url" content="https://www.edamusic.no/barathon/">
@@ -101,9 +101,14 @@ p { margin: 0; }
 .btn.primary { background: var(--yellow); color: var(--bg); }
 .btn.primary::after { color: var(--bg); }
 .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+/* Lyrics: same size as the streaming buttons, outlined so it reads as something else. */
+.btn.lyrics { background: transparent; border-color: var(--fg); letter-spacing: 0.12em; }
+.btn.lyrics:hover { border-color: var(--yellow); color: var(--yellow); }
 @media (min-width: 420px) {
   .services { grid-template-columns: 1fr 1fr; }
-  .services li:first-child { grid-column: 1 / -1; }
+  /* Spotify spans the top row; an odd one out at the end spans the last row. */
+  .services li:first-child,
+  .services li:last-child:nth-child(even) { grid-column: 1 / -1; }
 }
 
 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--aqua); text-underline-offset: 3px; }
@@ -144,8 +149,11 @@ a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
       <li><a class="btn" href="https://music.youtube.com/watch?v=Ai9iws2W-bU" target="_blank" rel="noopener">YouTube Music</a></li>
       <li><a class="btn" href="https://tidal.com/browse/track/582108555" target="_blank" rel="noopener">Tidal</a></li>
       <li><a class="btn" href="https://www.deezer.com/track/4438082191" target="_blank" rel="noopener">Deezer</a></li>
+      <li><a class="btn" href="https://edamusic.bandcamp.com/track/barathon" target="_blank" rel="noopener">Bandcamp</a></li>
     </ul>
   </section>
+
+  <a class="btn lyrics" href="https://genius.com/Eda-barathon-lyrics" target="_blank" rel="noopener">LYRICS</a>
 
   <hr class="rule">
   <p class="foot">Spørsmål? <a href="mailto:kontakt@edamusic.no">kontakt@edamusic.no</a></p>
